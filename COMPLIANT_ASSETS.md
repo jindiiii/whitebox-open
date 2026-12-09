@@ -1,28 +1,5 @@
-# 可复用合规品牌物料说明（COMPLIANT_ASSETS）
+# 《白盒 WhiteBox》公开合规物料与同步说明
 
-本文件记录《白盒 WhiteBox》v4 品牌视觉与音视频母版的公开技术规格，用于在各平台分发与跨团队复用时保持一致。音视频及图片二进制文件**不存入 Git**，仅通过受控归档或 Release 分发并核对 SHA-256。
-
-## 1. 视觉识别基准（v4）
-- **品牌标识**：`白盒` / `WHITEBOX`
-- **核心标语**：`底层逻辑已开源，判断归你`
-- **基准色板**：
-  - 阳极氧化灰外壳（Anodized Gray）：`#54565C`
-  - 磨砂白内芯（Frosted White Core）：`#FAF9F7` / `#F2F3F5`
-  - 定位销强调色（Detent Pin）：`#E54D2E`
-
-## 2. 合规物料清单与格式规范
-| 资产文件名 | 类别 | 分辨率 / 帧率 | 硬性编码与合规要求 |
-| :--- | :--- | :--- | :--- |
-| `avatar_whitebox.jpg` | 头像 | `1024x1024` | **SOF0 Baseline JPEG (`0xFFC0`)**，4:2:0 (`22/11/11`)，零 WebP，零二维码 |
-| `banner_yt_whitebox.jpg` | 频道横幅 | `2560x1440` | **SOF0 Baseline JPEG (`0xFFC0`)**，1546x423 安全区无溢色，零 WebP，零二维码 |
-| `banner_wide_whitebox.jpg` | 宽屏横幅 | `2560x423` | **SOF0 Baseline JPEG (`0xFFC0`)**，1546px 居中安全区，零 WebP，零二维码 |
-| `whitebox_bumper_1.5s.mp4` | 1.5s 片头 | `1920x1080@30fps` | H.264 (`yuv420p`) + AAC 音频，`-14.0 ± 0.5 LUFS`，真峰值 `≤ -1.0 dBTP` |
-| `whitebox_outro_2.5s.mp4` | 2.5s 片尾 | `1920x1080@30fps` | H.264 (`yuv420p`) + AAC 音频，`-14.0 ± 0.5 LUFS`，真峰值 `≤ -1.0 dBTP` |
-| `alpha_bumper_1.5s.mov` | 透明片头母版 | `1920x1080@30fps` | Apple ProRes 4444 (`yuva444p10le` / `yuva444p12le`) 含 Alpha 通道 |
-| `alpha_bumper_1.5s_png/` | 透明片头序列 | `1920x1080` x 45 帧 | RGBA PNG 序列，四角完全透明 |
-| `alpha_outro_2.5s_png/` | 透明片尾序列 | `1920x1080` x 75 帧 | RGBA PNG 序列，四角完全透明 |
-
-## 3. 分发与复用硬红线
-1. 所有静态平台分发图必须为 **SOF0 Baseline JPEG（`0xFFC0`）**，严禁使用 Progressive JPEG（`0xFFC2`）或 `.webp`（含伪装后缀）。
-2. 所有物料严禁包含任何二维码（QR Code）或未授权第三方字体/素材。
-3. 复用或二次分发前，请对照发行清单中的 SHA-256 校验值验证完整性。
+* **品牌定位**：把黑盒世界变成白盒；片尾签名：`底层逻辑已开源，判断归你。`
+* **合规与导出铁律**：对外静态宣传物料强制 SOF0 Baseline JPEG（禁用 WebP），画面严禁任何二维码；视频转场/覆盖按需提供带透明通道的 PNG 序列或 ProRes 4444 MOV 与常规 MP4。
+* **同步与校验基线（2026-12-09）**：远端仓库 `jindiiii/whitebox-open`（`main @ f59964f`）及私有核心库 `jindiiii/whitebox-core-private`（`main @ 4524f68`）已同步；Google 云端 8/8 交付物 SHA-256 一致且全项安全/媒体校验通过（`EXIT 0`，`secrets=0`、`binaries=0`、`webp=0`、`qr=0`）。
