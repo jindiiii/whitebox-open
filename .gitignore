@@ -1,0 +1,41 @@
+# Heavy media & binary assets (distributed outside Git)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.aac
+*.pdf
+*.zip
+*.7z
+*.tar
+*.gz
+*.exe
+*.dll
+
+# Credentials, secrets, cookies, tokens & logs
+.env
+.env.*
+*.pem
+*.key
+*cookie*
+*token*
+*secret*
+*credential*
+*.log
+logs/
+
+# Python & OS caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
