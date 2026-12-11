@@ -1,28 +1,10 @@
-# 可复用合规品牌物料说明（COMPLIANT_ASSETS）
+# 《白盒 WhiteBox》公开合规物料与同步说明（COMPLIANT_ASSETS）
 
-本文件记录《白盒 WhiteBox》v4 品牌视觉与音视频母版的公开技术规格，用于在各平台分发与跨团队复用时保持一致。音视频及图片二进制文件**不存入 Git**，仅通过受控归档或 Release 分发并核对 SHA-256。
-
-## 1. 视觉识别基准（v4）
-- **品牌标识**：`白盒` / `WHITEBOX`
-- **核心标语**：`底层逻辑已开源，判断归你`
-- **基准色板**：
-  - 阳极氧化灰外壳（Anodized Gray）：`#54565C`
-  - 磨砂白内芯（Frosted White Core）：`#FAF9F7` / `#F2F3F5`
-  - 定位销强调色（Detent Pin）：`#E54D2E`
-
-## 2. 合规物料清单与格式规范
-| 资产文件名 | 类别 | 分辨率 / 帧率 | 硬性编码与合规要求 |
-| :--- | :--- | :--- | :--- |
-| `avatar_whitebox.jpg` | 头像 | `1024x1024` | **SOF0 Baseline JPEG (`0xFFC0`)**，4:2:0 (`22/11/11`)，零 WebP，零二维码 |
-| `banner_yt_whitebox.jpg` | 频道横幅 | `2560x1440` | **SOF0 Baseline JPEG (`0xFFC0`)**，1546x423 安全区无溢色，零 WebP，零二维码 |
-| `banner_wide_whitebox.jpg` | 宽屏横幅 | `2560x423` | **SOF0 Baseline JPEG (`0xFFC0`)**，1546px 居中安全区，零 WebP，零二维码 |
-| `whitebox_bumper_1.5s.mp4` | 1.5s 片头 | `1920x1080@30fps` | H.264 (`yuv420p`) + AAC 音频，`-14.0 ± 0.5 LUFS`，真峰值 `≤ -1.0 dBTP` |
-| `whitebox_outro_2.5s.mp4` | 2.5s 片尾 | `1920x1080@30fps` | H.264 (`yuv420p`) + AAC 音频，`-14.0 ± 0.5 LUFS`，真峰值 `≤ -1.0 dBTP` |
-| `alpha_bumper_1.5s.mov` | 透明片头母版 | `1920x1080@30fps` | Apple ProRes 4444 (`yuva444p10le` / `yuva444p12le`) 含 Alpha 通道 |
-| `alpha_bumper_1.5s_png/` | 透明片头序列 | `1920x1080` x 45 帧 | RGBA PNG 序列，四角完全透明 |
-| `alpha_outro_2.5s_png/` | 透明片尾序列 | `1920x1080` x 75 帧 | RGBA PNG 序列，四角完全透明 |
-
-## 3. 分发与复用硬红线
-1. 所有静态平台分发图必须为 **SOF0 Baseline JPEG（`0xFFC0`）**，严禁使用 Progressive JPEG（`0xFFC2`）或 `.webp`（含伪装后缀）。
-2. 所有物料严禁包含任何二维码（QR Code）或未授权第三方字体/素材。
-3. 复用或二次分发前，请对照发行清单中的 SHA-256 校验值验证完整性。
+- **品牌定位**：拆解复杂系统的底层源码，把黑盒变成白盒；片尾签名：`底层逻辑已开源，判断归你。`
+- **视觉与声画合规硬标准**：
+  - 所有对外静态图像（头像、频道横幅、海内外双轨 `16:9` 与 `3:4` 封面）强制 **SOF0 Baseline JPEG（`0xFFC0`，`4:2:0 22/11/11`）**，严禁 `.webp` 与渐进式编码，画面严禁任何二维码（QR Code）。
+  - 正片交付标准：`1920x1080@60fps`（`h264`, `yuv420p`, `color_range=tv`）+ `aac@48kHz` 音频（母带 `-15.0 ± 0.5 LUFS`，真峰值 `≤ -2.0 dBTP`，`0 clips`）。
+  - 音视频及图片二进制文件**严禁存入 Git**，仅通过受控云端归档分发并校验 SHA-256。
+- **同步与校验基线（2026-12-11）**：
+  - 品牌 v4 视觉母版（`8/8`）与频道首发 **《白盒 WhiteBox》EP01** 归档套件（成片、海内外双轨 3 版 SOF0 封面及宣发清单，合计 `13/13` 项交付物）已完成 SHA-256 一致性核验；
+  - 全项公开安全与媒体确定性门禁通过（`EXIT 0`，`secrets=0`、`binaries=0`、`webp=0`、`qr=0`）。
